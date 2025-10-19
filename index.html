@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Iglesia Jesús de Nazareth – Omaha, NE</title>
+    <meta name="description" content="Iglesia Pentecostal Jesús de Nazareth en Omaha, Nebraska. Anuncios, eventos, galería y ubicación. Español e inglés." />
+    <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#inicio" aria-label="Inicio">
+          <img src="./assets/logo.svg" alt="Logo - llama y paloma" class="brand-mark" />
+          <span class="brand-name">Iglesia Jesús de Nazareth</span>
+        </a>
+        <nav class="nav">
+          <a href="#eventos" class="nav-link" data-i18n="nav.events">Eventos</a>
+          <a href="#galeria" class="nav-link" data-i18n="nav.gallery">Galería</a>
+          <a href="#info" class="nav-link" data-i18n="nav.info">Información</a>
+        </nav>
+        <button id="langToggle" class="lang-toggle" aria-label="Cambiar idioma" title="Cambiar idioma">ES</button>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <section class="hero">
+        <div class="container">
+          <div id="heroCarousel" class="carousel" aria-roledescription="carousel" aria-label="Hero">
+            <div id="heroSlides" class="slides"></div>
+            <button class="carousel-nav prev" aria-label="Anterior" id="carouselPrev">‹</button>
+            <button class="carousel-nav next" aria-label="Siguiente" id="carouselNext">›</button>
+            <div id="heroIndicators" class="carousel-indicators" role="tablist"></div>
+            <div id="heroProgress" class="carousel-progress"><div class="bar"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="calendario" class="section">
+        <div class="container">
+          <h2 class="section-title" data-i18n="calendar.title">Calendario de Servicios</h2>
+          <div id="calendarContainer" class="calendar-container"></div>
+        </div>
+      </section>
+
+      <section id="mapa" class="section alt">
+        <div class="container">
+          <h2 class="section-title" data-i18n="map.title">Ubicación</h2>
+          <div class="map-block">
+            <div class="map-embed">
+              <iframe title="Mapa de ubicación" src="https://www.google.com/maps?q=5119+S+25th+St,+Omaha,+NE+68107&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="eventos" class="section alt">
+        <div class="container">
+          <h2 class="section-title" data-i18n="events.title">Próximos eventos</h2>
+          <div id="eventsList" class="cards-grid" data-empty-i18n="events.empty"></div>
+        </div>
+      </section>
+
+      <!-- <section id="galeria" class="section alt">
+        <div class="container">
+          <h2 class="section-title" data-i18n="gallery.title">Galería</h2>
+          <div id="galleryGrid" class="gallery-grid"></div>
+        </div>
+      </section> -->
+
+      <section id="info" class="section">
+        <div class="container">
+          <h2 class="section-title" data-i18n="info.title">Información</h2>
+          <p class="address"><span class="label" data-i18n="info.addressLabel">Dirección:</span> 5119 S 25th St, Omaha, NE 68107</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=5119+S+25th+St,+Omaha,+NE+68107" data-i18n="info.ctaDirections">Obtener direcciones</a>
+          </div>
+          <p class="about" data-i18n="info.about">Somos una iglesia pentecostal centrada en Jesús. Te invitamos a adorar con nosotros y a ser parte de nuestra comunidad.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p data-i18n="footer.rights">© <span id="year"></span> Iglesia Jesús de Nazareth. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+
+    <script src="./script.js" defer></script>
+  </body>
+  </html>
+
+

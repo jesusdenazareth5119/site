@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>1er Aniversario - Video Loop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      
+      body {
+        font-family: 'Poppins', sans-serif;
+        overflow: hidden;
+        background: #000;
+      }
+      
+      .video-container {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #000;
+      }
+      
+      .anniversary-slide {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        max-height: 56.25vw; /* 16:9 aspect ratio */
+        background-image: url('https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?q=80&w=2000&auto=format&fit=crop');
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      
+      /* Sky overlay */
+      .anniversary-slide::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(135,206,235,0.75) 0%, rgba(100,180,220,0.85) 100%);
+        z-index: 0;
+      }
+      
+      /* Worship hands */
+      .anniversary-slide::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 25%;
+        min-height: 150px;
+        background-image: url('./assets/worship-hands.png');
+        background-size: contain;
+        background-position: bottom center;
+        background-repeat: repeat-x;
+        opacity: 0.85;
+        z-index: 1;
+        pointer-events: none;
+        filter: brightness(0) saturate(100%);
+      }
+      
+      /* Confetti */
+      .confetti-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 5;
+      }
+      
+      .confetti-piece {
+        position: absolute;
+        top: -10%;
+        width: 8px;
+        height: 8px;
+        opacity: 0.9;
+        animation: confetti-fall linear infinite;
+        border-radius: 2px;
+      }
+      
+      @keyframes confetti-fall {
+        0% {
+          top: -10%;
+          opacity: 1;
+          transform: translateX(0) rotateZ(0deg);
+        }
+        50% {
+          opacity: 0.8;
+          transform: translateX(20px) rotateZ(180deg);
+        }
+        100% {
+          top: 110%;
+          opacity: 0;
+          transform: translateX(-20px) rotateZ(360deg);
+        }
+      }
+      
+      /* Content */
+      
+      .slide-title {
+        font-size: clamp(3.8rem, 7.5vw + 1.5rem, 6.5rem);
+        margin: 0;
+        text-shadow: 3px 3px 8px rgba(0,0,0,0.4);
+        font-weight: 700;
+        line-height: 0.95;
+      }
+      
+      .slide-subtitle {
+        font-size: clamp(1.5rem, 2.2vw + 1rem, 2.2rem);
+        margin: 0;
+        opacity: 1;
+        font-weight: 600;
+        text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+      }
+      
+      .slide-location {
+        font-size: clamp(1.4rem, 1.8vw + 0.9rem, 1.9rem);
+        margin: 0;
+        font-weight: 500;
+        text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+      }
+      
+      .preacher-section {
+        margin: 18px 0;
+        position: relative;
+        z-index: 3;
+      }
+      
+      .preacher-image {
+        width: clamp(160px, 16vw + 70px, 240px);
+        height: clamp(160px, 16vw + 70px, 240px);
+        border-radius: 50%;
+        object-fit: cover;
+        border: 6px solid rgba(255,255,255,0.9);
+        box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+      }
+      
+      .slide-description {
+        font-size: clamp(1.4rem, 1.8vw + 0.9rem, 1.9rem);
+        line-height: 1.45;
+        max-width: 900px;
+        margin: 12px 0;
+        font-weight: 500;
+        text-shadow: 2px 2px 6px rgba(0,0,0,0.35);
+      }
+      
+      .slide-preacher {
+        font-size: clamp(1.5rem, 1.9vw + 1rem, 2rem);
+        font-weight: 700;
+        margin: 12px 0;
+        background: linear-gradient(135deg, #5a189a, #9d4edd);
+        padding: 14px 32px;
+        border-radius: 12px;
+        display: inline-block;
+        box-shadow: 0 6px 20px rgba(90,24,154,0.4);
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+      }
+      
+      .slide-verse {
+        background: #3b0a55;
+        padding: 22px 35px;
+        border-radius: 14px;
+        margin-top: 18px;
+        max-width: 900px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+      }
+      
+      .verse-ref {
+        font-size: clamp(1.4rem, 1.7vw + 1rem, 1.8rem);
+        font-weight: 700;
+        margin: 0 0 8px 0;
+        color: #FFD700;
+        text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+      }
+      
+      .verse-text {
+        font-size: clamp(1.2rem, 1.4vw + 0.9rem, 1.5rem);
+        line-height: 1.45;
+        margin: 0;
+        font-weight: 400;
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+      }
+      
+      /* Load-in animation */
+      .anniversary-flyer {
+        opacity: 0;
+        animation: fadeInUp 1.5s ease-out 5s forwards;
+        text-align: center;
+        max-width: 1100px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        position: relative;
+        z-index: 2;
+        color: #fff;
+        padding: 40px 50px;
+      }
+      
+      .anniversary-flyer > * {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      
+      .anniversary-flyer .slide-title {
+        animation: fadeInUp 0.8s ease-out 5.2s forwards;
+      }
+      
+      .anniversary-flyer .slide-subtitle {
+        animation: fadeInUp 0.8s ease-out 5.4s forwards;
+      }
+      
+      .anniversary-flyer .slide-location {
+        animation: fadeInUp 0.8s ease-out 5.6s forwards;
+      }
+      
+      .anniversary-flyer .preacher-section {
+        animation: fadeInScale 1s ease-out 5.8s forwards;
+      }
+      
+      .anniversary-flyer .slide-description {
+        animation: fadeInUp 0.8s ease-out 6.2s forwards;
+      }
+      
+      .anniversary-flyer .slide-preacher {
+        animation: fadeInUp 0.8s ease-out 6.4s forwards;
+      }
+      
+      .anniversary-flyer .slide-verse {
+        animation: fadeInUp 0.8s ease-out 6.6s forwards;
+      }
+      
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      @keyframes fadeInScale {
+        from {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="video-container">
+      <div class="anniversary-slide">
+        <div class="confetti-container" id="confettiContainer"></div>
+        <div class="anniversary-flyer">
+          <h2 class="slide-title">1<sup>er</sup> Aniversario</h2>
+          <p class="slide-subtitle">8 de noviembre – 9 de noviembre de 2025 · Sábado 7:00 PM · Domingo 12:00 PM</p>
+          <p class="slide-location">5119 S 25th St, Omaha, NE</p>
+          <div class="preacher-section">
+            <img src="./assets/tobias.jpg" alt="Predicador" class="preacher-image" />
+          </div>
+          <p class="slide-description">Se complace en invitarle a celebrar su 1<sup>er</sup> aniversario este 8 y 9 de noviembre de 2025. Celebra con nosotros esta victoria y demos gracias a nuestro señor Jesucristo por ser tan bueno con nosotros.</p>
+          <p class="slide-preacher">Predicador invitado: Tobias Hernandez</p>
+          <div class="slide-verse">
+            <p class="verse-ref">Isaías 41:13</p>
+            <p class="verse-text">Porque yo Jehova soy tu Dios, quien te sostiene de tu mano derecha y te dice: No temas yo te ayudo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Confetti animation
+      const confettiContainer = document.getElementById('confettiContainer');
+      const colors = ['#7b2cbf', '#9d4edd', '#b86eff', '#FFD700', '#FF6B00', '#FFA500'];
+      const confettiCount = 50;
+      
+      function createPiece() {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti-piece';
+        
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const left = Math.random() * 100;
+        const animationDuration = 3 + Math.random() * 3;
+        const animationDelay = Math.random() * 2;
+        const rotation = Math.random() * 360;
+        const size = 6 + Math.random() * 6;
+        
+        confetti.style.left = `${left}%`;
+        confetti.style.backgroundColor = color;
+        confetti.style.width = `${size}px`;
+        confetti.style.height = `${size}px`;
+        confetti.style.animationDuration = `${animationDuration}s`;
+        confetti.style.animationDelay = `${animationDelay}s`;
+        confetti.style.transform = `rotate(${rotation}deg)`;
+        
+        confettiContainer.appendChild(confetti);
+        
+        // Remove and recreate after animation ends for continuous effect
+        setTimeout(() => {
+          confetti.remove();
+          createPiece();
+        }, (animationDuration + animationDelay) * 1000);
+      }
+      
+      // Create initial confetti pieces
+      for (let i = 0; i < confettiCount; i++) {
+        setTimeout(() => createPiece(), i * 50);
+      }
+    </script>
+  </body>
+</html>
+
